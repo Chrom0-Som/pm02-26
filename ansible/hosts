@@ -1,0 +1,7 @@
+[servers]
+srv-1-05.exam-pm.aitu
+srv-2-05.exam-pm.aitu
+
+[servers:vars]
+ansible_user=root
+ansible_python_interpreter=/usr/bin/python3
