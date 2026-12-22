@@ -1,0 +1,27 @@
+---
+- name: Install atop btop and add mynewsite to hosts
+  hosts: servers
+  tasks:
+    - name: Update apt cache
+      command: apt-get update
+      changed_when: false
+
+    - name: Install atop and btop
+      apt_rpm:
+        pkg:
+          - atop
+          - btop
+        state: present
+
+    - name: Ensure atop is enabled and running
+      service:
+        name: atop
+        enabled: yes
+        state: started
+
+    - name: Add mynewsite entry to /etc/hosts
+      lineinfile:
+        path: /etc/hosts
+        line: "172.28.5.1 mynewsite.aitu"
+        state: present
+        create: no
